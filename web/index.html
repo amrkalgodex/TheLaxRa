@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work FinDoFy — Find Services. Connect Professionals. Get Work Done.</title>
+    <meta
+      name="description"
+      content="Work FinDoFy is India's professional services marketplace. Discover verified plumbers, electricians, contractors, PVC panel fitters, marble and granite specialists, tent services and more — anywhere in India."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#4F2DDB" />
+    <script>
+      // Applied before first paint so the chosen theme never flashes.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('wf-theme') || 'light';
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">Skip to content</a>
+    <div id="app"></div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

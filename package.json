@@ -1,0 +1,22 @@
+{
+  "name": "workfindofy",
+  "private": true,
+  "type": "module",
+  "description": "Work FinDoFy — All-India professional services marketplace",
+  "scripts": {
+    "dev": "vite",
+    "api": "node server/src/index.js",
+    "api:watch": "node --watch server/src/index.js",
+    "start": "node server/src/index.js",
+    "test": "node --test server/test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
