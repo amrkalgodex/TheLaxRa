@@ -1,0 +1,19 @@
+{
+  "name": "Work FinDoFy — Professional Services Marketplace",
+  "short_name": "Work FinDoFy",
+  "description": "Find services, connect professionals and get work done anywhere in India.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f5fb",
+  "theme_color": "#4F2DDB",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

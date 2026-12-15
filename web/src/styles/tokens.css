@@ -1,0 +1,86 @@
+/* Work FinDoFy design tokens — the single source of colour, type and depth. */
+:root {
+  --brand-700: #3A1FB0;
+  --brand-600: #4f2ddb;
+  --brand-500: #6d4aff;
+  --brand-400: #8b6bff;
+  --gold: #f5b544;
+  --teal: #12b886;
+  --rose: #f0517a;
+  --sky: #2aa7f7;
+  --plum: #b15cff;
+
+  --grad-brand: linear-gradient(135deg, #4f2ddb 0%, #7c4dff 45%, #b15cff 100%);
+  --grad-brand-soft: linear-gradient(135deg, rgba(79, 45, 219, 0.12), rgba(177, 92, 255, 0.12));
+  --grad-gold: linear-gradient(135deg, #f9d47b, #e39b2a);
+  --grad-hero: radial-gradient(1200px 600px at 12% -10%, rgba(124, 77, 255, 0.35), transparent 60%),
+    radial-gradient(900px 500px at 92% 0%, rgba(245, 181, 68, 0.22), transparent 55%),
+    radial-gradient(800px 600px at 60% 110%, rgba(18, 184, 134, 0.16), transparent 60%);
+
+  --bg: #f6f5fb;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fbfaff;
+  --surface-3: #f1eefc;
+  --ink: #14101f;
+  --ink-2: #3a3350;
+  --muted: #6e6885;
+  --line: #e6e2f0;
+  --line-strong: #d5cfe6;
+
+  --ok-bg: #e6f8f0;
+  --ok-ink: #0b7a5a;
+  --warn-bg: #fff4e0;
+  --warn-ink: #a35c00;
+  --danger-bg: #ffe9ee;
+  --danger-ink: #b3193f;
+  --info-bg: #e8f3ff;
+  --info-ink: #1358a8;
+
+  --shadow-sm: 0 1px 2px rgba(20, 16, 31, 0.06), 0 2px 8px rgba(20, 16, 31, 0.04);
+  --shadow-md: 0 12px 32px -14px rgba(48, 28, 120, 0.28);
+  --shadow-lg: 0 34px 70px -34px rgba(48, 28, 120, 0.45);
+  --ring: 0 0 0 3px rgba(109, 74, 255, 0.28);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --maxw: 1180px;
+  --topbar-h: 72px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0812;
+  --bg-2: #0f0c18;
+  --surface: #16121f;
+  --surface-2: #1b1628;
+  --surface-3: #221b33;
+  --ink: #f5f2ff;
+  --ink-2: #d9d3ec;
+  --muted: #a49cbf;
+  --line: #2a2340;
+  --line-strong: #3a3155;
+
+  --ok-bg: rgba(18, 184, 134, 0.16);
+  --ok-ink: #4be0ac;
+  --warn-bg: rgba(245, 181, 68, 0.16);
+  --warn-ink: #f7c862;
+  --danger-bg: rgba(240, 81, 122, 0.16);
+  --danger-ink: #ff8ba6;
+  --info-bg: rgba(42, 167, 247, 0.16);
+  --info-ink: #7cc7ff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 14px 34px -16px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 34px 70px -30px rgba(0, 0, 0, 0.9);
+  --grad-hero: radial-gradient(1200px 600px at 12% -10%, rgba(124, 77, 255, 0.28), transparent 60%),
+    radial-gradient(900px 500px at 92% 0%, rgba(245, 181, 68, 0.12), transparent 55%),
+    radial-gradient(800px 600px at 60% 110%, rgba(18, 184, 134, 0.1), transparent 60%);
+}
