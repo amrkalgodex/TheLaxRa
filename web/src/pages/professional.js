@@ -122,7 +122,7 @@ export async function render(ctx) {
         <section class="card">
           <h3 style="margin-top:0">Why Work FinDoFy</h3>
           <ul class="small muted" style="padding-left:18px;margin:0;display:grid;gap:8px">
-            <li>Profiles are reviewed by our admin team before publishing.</li>
+            <li>Profiles go live the moment they are saved and can be reviewed by our admin team.</li>
             <li>Every contact request is logged so professionals can follow up.</li>
             <li>Payments and private details are never shown publicly.</li>
           </ul>

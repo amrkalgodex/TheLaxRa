@@ -3,6 +3,7 @@ import { one, query, uid } from '../db.js';
 import { requireRole } from '../auth.js';
 import { ownProfessional, payment as serializePayment } from '../lib/serialize.js';
 import { buildSearchDoc } from '../search/engine.js';
+import { getSettings, isTrue } from '../lib/settings.js';
 
 const router = express.Router();
 router.use(requireRole('professional'));
@@ -83,17 +84,23 @@ router.put('/me', async (req, res) => {
   const category = await one('SELECT id FROM categories WHERE name = $1', [payload.service_category]);
   const existing = await one('SELECT * FROM professionals WHERE user_id = $1', [req.user.id]);
 
+  // Unless the admin has switched on "require approval", saving publishes the
+  // profile immediately so it is findable in search results.
+  const reviewFirst = isTrue((await getSettings()).requireApproval);
+  const nextApproval = reviewFirst && existing?.approval_status !== 'approved' ? 'pending' : 'approved';
+  const nextPublished = nextApproval === 'approved' ? true : Boolean(existing?.is_published);
+
   let row;
   if (existing) {
     // Same account = same document. Editing never creates a duplicate profile.
-    const nextApproval = existing.approval_status === 'rejected' ? 'pending' : existing.approval_status;
     row = await one(
       `UPDATE professionals SET
          full_name=$2, business_name=$3, mobile_number=$4, email=$5, profession=$6,
          service_category=$7, category_id=$8, services=$9, skills=$10, description=$11,
          experience=$12, state=$13, district=$14, city=$15, locality=$16, full_address=$17,
          service_areas=$18, profile_image=$19, gallery_images=$20, keywords=$21, search_blob=$22,
-         approval_status=$23, rejection_reason = CASE WHEN $23 = 'pending' THEN NULL ELSE rejection_reason END,
+         approval_status=$23, is_published=$24,
+         rejection_reason = CASE WHEN $23 = 'approved' THEN NULL ELSE rejection_reason END,
          updated_at = now()
        WHERE user_id = $1 RETURNING *`,
       [
@@ -102,7 +109,7 @@ router.put('/me', async (req, res) => {
         JSON.stringify(payload.skills), payload.description, payload.experience, payload.state,
         payload.district, payload.city, payload.locality, payload.full_address,
         JSON.stringify(payload.service_areas), payload.profile_image, JSON.stringify(payload.gallery_images),
-        keywords.join(' '), searchBlob, nextApproval,
+        keywords.join(' '), searchBlob, nextApproval, nextPublished,
       ],
     );
   } else {
@@ -111,8 +118,10 @@ router.put('/me', async (req, res) => {
       `INSERT INTO professionals (
          id, user_id, professional_id, full_name, business_name, mobile_number, email, profession,
          service_category, category_id, services, skills, description, experience, state, district,
-         city, locality, full_address, service_areas, profile_image, gallery_images, keywords, search_blob
-       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24)
+         city, locality, full_address, service_areas, profile_image, gallery_images, keywords, search_blob,
+         approval_status, is_published
+       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,
+         $25, $26)
        RETURNING *`,
       [
         uid(), req.user.id, professionalId, payload.full_name, payload.business_name, payload.mobile_number,
@@ -120,7 +129,7 @@ router.put('/me', async (req, res) => {
         JSON.stringify(payload.services), JSON.stringify(payload.skills), payload.description,
         payload.experience, payload.state, payload.district, payload.city, payload.locality,
         payload.full_address, JSON.stringify(payload.service_areas), payload.profile_image,
-        JSON.stringify(payload.gallery_images), keywords.join(' '), searchBlob,
+        JSON.stringify(payload.gallery_images), keywords.join(' '), searchBlob, nextApproval, nextPublished,
       ],
     );
   }

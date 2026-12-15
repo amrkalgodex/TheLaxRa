@@ -70,7 +70,7 @@ const DEFAULT_SETTINGS = {
   upiVpa: 'workfindofy@upi',
   upiName: 'Work FinDoFy',
   manualUpiEnabled: 'true',
-  requireApproval: 'true',
+  requireApproval: 'false',
   supportEmail: 'support@workfindofy.in',
   supportPhone: '+91 90000 00000',
   gatewayEnabled: 'false',

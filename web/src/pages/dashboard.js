@@ -270,7 +270,7 @@ async function proOverview(ctx) {
   if (payment !== 'paid')
     alerts += alertBox(
       'info',
-      '💳 <strong>No active plan yet.</strong> Your profile appears in search once an admin approves it; a paid plan adds the verified badge and priority placement. <a href="/dashboard/payments" data-link>Choose a plan</a>',
+      '💳 <strong>No active plan yet.</strong> Your profile is live in search; a paid plan adds the verified badge and priority placement. <a href="/dashboard/payments" data-link>Choose a plan</a>',
     );
 
   const statGrid = `<div class="stat-grid">
@@ -508,7 +508,7 @@ export async function renderProfile(ctx) {
       <span class="small muted">${
         pick(pro, 'approval_status') === 'approved'
           ? 'Your profile is live — edits are re-published immediately.'
-          : 'Saving updates your profile and queues it for review.'
+          : 'Saving publishes your profile to search immediately.'
       }</span>
     </div>
   </form>`;
@@ -684,11 +684,7 @@ function profileAfter(pro) {
       try {
         await withBusy(btn, () => api.put('/pro/me', payload));
         await refreshSession();
-        toast(
-          pick(pro, 'approval_status') === 'approved'
-            ? 'Profile saved — it is approved, so your edits are re-published immediately.'
-            : 'Profile saved.',
-        );
+        toast('Profile saved — you are now visible in search results.');
       } catch (err) {
         formError.hidden = false;
         formError.textContent = err.message;
@@ -799,7 +795,7 @@ export async function renderPayments(ctx) {
     paymentStatus !== 'paid'
       ? alertBox(
           'info',
-          '💳 <strong>No active plan yet.</strong> Your profile becomes visible in search after admin approval; a paid plan adds the verified badge and priority placement. Pick a plan below, pay via UPI and submit the transaction reference — verification usually completes within a day. <a href="/dashboard/verification" data-link>See your verification checklist</a>',
+          '💳 <strong>No active plan yet.</strong> Your profile is already live in search; a paid plan adds the verified badge and priority placement. Pick a plan below, pay via UPI and submit the transaction reference — verification usually completes within a day. <a href="/dashboard/verification" data-link>See your verification checklist</a>',
         )
       : alertBox('ok', '✅ <strong>Payment verified.</strong> Your plan is active — thank you for subscribing.');
 
@@ -950,10 +946,10 @@ export async function renderVerification(ctx) {
     )}
     ${check(
       approval === 'approved',
-      'Admin approval',
+      'Published',
       approval === 'approved'
-        ? 'An admin has approved your profile.'
-        : 'Once your profile and payment check out, an admin gives the final go-ahead.',
+        ? 'Your profile is approved and visible in search.'
+        : 'Saving your profile publishes it to search automatically.',
     )}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
       <a class="btn btn-primary" href="/dashboard/profile" data-link>Edit profile</a>
@@ -968,7 +964,7 @@ export async function renderVerification(ctx) {
       '/dashboard/verification',
       'Verification',
       `<div class="grid grid-2">${statusCard}${checklist}</div>`,
-      'Three checks before customers can find you: a complete profile, a verified payment and admin approval.',
+      'Your profile goes live as soon as you save it — a verified payment adds the badge and priority placement.',
     ),
   };
 }
